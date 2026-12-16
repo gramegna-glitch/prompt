@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamePrompt Hub — Raccolta Prompt Videogiochi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #1e293b;
+      --card-light: #263349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(30, 41, 59, 0.8);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #a5b4fc;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .req { color: #f87171; }
+    .hint {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    textarea { resize: vertical; min-height: 82px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+      border-color: #475569;
+    }
+    .btn-secondary:hover { background: #475569; }
+
+    .btn-outline {
+      background: transparent;
+      color: #cbd5e1;
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+    }
+    .btn-green:hover { filter: brightness(1.08); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1c1917;
+    }
+    .btn-amber:hover { filter: brightness(1.08); }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-lg { padding: 13px 24px; font-size: 1rem; }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Live Prompt Preview */
+    .prompt-preview-box {
+      background: #0b1220;
+      border: 1px dashed #475569;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: #cbd5e1;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Status & Badges */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+    }
+
+    .status-online {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .status-local {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 7px;
+      background: currentColor;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-indigo { background: var(--accent-soft); color: #a5b4fc; }
+    .badge-cyan { background: var(--cyan-soft); color: #67e8f9; }
+    .badge-green { background: var(--green-soft); color: #6ee7b7; }
+    .badge-amber { background: var(--amber-soft); color: #fcd34d; }
+
+    /* Stats */
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .stat-value { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+
+    /* Prompt Cards in Teacher Panel */
+    .prompt-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .prompt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .prompt-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .prompt-meta {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .prompt-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 760px) {
+      .prompt-fields-grid { grid-template-columns: 1fr; }
+    }
+
+    .field-item strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .prompt-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* PIN Gate */
+    .pin-box {
+      max-width: 420px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-sm { max-width: 440px; }
+
+    .code-block {
+      position: relative;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0 18px;
+    }
+
+    .code-block pre {
+      margin: 0;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ======================================================
+       SCHEDA STAMPABILE A4 (Ottimizzata per Google Lens OCR)
+       ====================================================== */
+    .print-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .a4-sheet {
+      background: #ffffff;
+      color: #000000;
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 13mm 15mm;
+      border-radius: 6px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .a4-header {
+      border-bottom: 2.5px solid #000;
+      padding-bottom: 7px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .a4-header h2 {
+      margin: 0;
+      font-size: 16pt;
+      letter-spacing: 0.02em;
+      color: #000;
+    }
+
+    .a4-header p {
+      margin: 2px 0 0;
+      font-size: 8.5pt;
+      color: #222;
+    }
+
+    .a4-ocr-tip {
+      font-size: 8pt;
+      border: 1.5px solid #000;
+      padding: 4px 8px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .a4-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .a4-field {
+      border: 1.4px solid #000;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+    }
+
+    .a4-row .a4-field { margin-bottom: 0; }
+
+    .a4-label {
+      font-weight: 800;
+      font-size: 9.5pt;
+      letter-spacing: 0.03em;
+      color: #000;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .a4-options {
+      font-size: 7.4pt;
+      color: #333;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .a4-line {
+      border-bottom: 1px dotted #444;
+      height: 18px;
+      margin-top: 2px;
+    }
+
+    .a4-lines-2 .a4-line { height: 17px; }
+    .a4-lines-3 .a4-line { height: 16px; }
+
+    .a4-footer {
+      margin-top: 8px;
+      font-size: 7.5pt;
+      color: #333;
+      text-align: center;
+      border-top: 1px solid #000;
+      padding-top: 5px;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      body { background: #fff !important; color: #000 !important; }
+      header, .no-print, .toast, .modal-backdrop, #view-student, #view-teacher {
+        display: none !important;
+      }
+      main { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      #view-print { display: block !important; }
+      .a4-sheet {
+        width: 100% !important;
+        padding: 4mm 6mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🎮</div>
+        <div>
+          <h1>GamePrompt Hub</h1>
+          <p>Raccolta prompt per videogiochi • Netlify Blobs + Google Lens</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigazione principale">
+        <button class="tab-btn active" data-tab="student" onclick="switchTab('student')">
+          ✏️ Area Studenti
+        </button>
+        <button class="tab-btn" data-tab="print" onclick="switchTab('print')">
+          🖨️ Scheda Stampabile (A4)
+        </button>
+        <button class="tab-btn" data-tab="teacher" onclick="switchTab('teacher')">
+          🔐 Pannello Docente
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         1. AREA STUDENTI
+         ===================================================== -->
+    <section id="view-student" class="view active">
+      <div class="card" style="padding: 18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0; font-size:1.25rem;">Crea il Prompt del tuo Videogioco</h2>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:0.9rem;">
+              Compila le sezioni guidate: in fondo vedrai il prompt assemblato pronto per essere inviato al docente.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="fillSampleStudent()">
+              ✨ Compila esempio
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetStudentForm()">
+              🗑️ Svuota campi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form id="studentForm" onsubmit="submitStudentPrompt(event)">
+        <!-- Sezione 1: Dati Base -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">1</span> Dati Base</h3>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="f_nome">Nome e Cognome (o Gruppo) <span class="req">*</span></label>
+              <input id="f_nome" type="text" required placeholder="Es. Marco Rossi / Team Pixel" oninput="updateLivePreview()" />
+            </div>
+            <div>
+              <label for="f_classe">Classe / Sezione <span class="req">*</span></label>
+              <input id="f_classe" type="text" required placeholder="Es. 3B / 2A Informatica" oninput="updateLivePreview()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sezione 2: Identità del Gioco -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">2</span> Identità del Gioco</h3>
+          </div>
+          <div style="margin-bottom: 16px;">
+            <label for="f_titolo">Titolo del Videogioco <span class="req">*</span></label>
+            <input id="f_titolo" type="text" required placeholder="Es. Cronache del Labirinto al Neon" oninput="updateLivePreview()" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="f_genere">Genere <span class="req">*</span></label>
+              <select id="f_genere" required onchange="updateLivePreview()">
+                <option value="">Seleziona genere...</option>
+                <option>Platform</option>
+                <option>Azione / Avventura</option>
+                <option>RPG / Gioco di Ruolo</option>
+                <option>Puzzle / Logica</option>
+                <option>Arcade / Sparatutto</option>
+                <option>Strategia</option>
+                <option>Simulazione</option>
+                <option>Survival / Horror</option>
+                <option>Sport / Corse</option>
+                <option>Educativo / Quiz</option>
+                <option>Altro</option>
+              </select>
+            </div>
+            <div>
+              <label for="f_stile">Stile Grafico <span class="req">*</span></label>
+              <select id="f_stile" required onchange="updateLivePreview()">
+                <option value="">Seleziona stile grafico...</option>
+                <option>Pixel Art (Retro 8/16-bit)</option>
+                <option>2D Cartoon / Illustrato</option>
+                <option>3D Low Poly</option>
+                <option>3D Realistico</option>
+                <option>Disegnato a mano / Acquerello</option>
+                <option>Cyberpunk / Neon</option>
+                <option>Minimalista / Geometrico</option>
+                <option>Altro</option>
+              </select>
+            </div>
+            <div>
+              <label for="f_prospettiva">Prospettiva / Visuale</label>
+              <select id="f_prospettiva" onchange="updateLivePreview()">
+                <option value="">Seleziona visuale...</option>
+                <option>2D Laterale (Side-scroller)</option>
+                <option>Dall'alto (Top-Down)</option>
+                <option>Isometrica (2.5D)</option>
+                <option>Prima Persona (FPS)</option>
+                <option>Terza Persona (TPS)</option>
+                <option>Schermata fissa</option>
+              </select>
+            </div>
+            <div>
+              <label for="f_difficolta">Livello di Difficoltà</label>
+              <select id="f_difficolta" onchange="updateLivePreview()">
+                <option value="">Seleziona difficoltà...</option>
+                <option>Facile / Rilassante</option>
+                <option>Media / Bilanciata</option>
+                <option>Difficile / Sfida alta</option>
+                <option>Progressiva (cresce coi livelli)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sezione 3: Mondo e Personaggi -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">3</span> Mondo e Personaggi</h3>
+          </div>
+          <div style="display:grid; gap:14px;">
+            <div>
+              <label for="f_ambientazione">Ambientazione / Mondo di Gioco <span class="req">*</span>
+                <span class="hint">Dove e quando si svolge il gioco? Quali colori o scenari lo caratterizzano?</span>
+              </label>
+              <textarea id="f_ambientazione" required placeholder="Es. Una città sommersa illuminata da alghe bioluminescenti e rovine meccaniche..." oninput="updateLivePreview()"></textarea>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="f_protagonista">Protagonista <span class="req">*</span>
+                  <span class="hint">Chi controlla il giocatore? Aspetto, poteri o strumenti.</span>
+                </label>
+                <textarea id="f_protagonista" required placeholder="Es. Un piccolo robot palombaro con un rampino magnetico e una torcia..." oninput="updateLivePreview()"></textarea>
+              </div>
+              <div>
+                <label for="f_nemici">Nemici, Boss o Ostacoli
+                  <span class="hint">Cosa impedisce al giocatore di vincere?</span>
+                </label>
+                <textarea id="f_nemici" placeholder="Es. Meduse elettriche, correnti marine improvvise e un kraken meccanico finale..." oninput="updateLivePreview()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sezione 4: Gameplay e Regole -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">4</span> Gameplay e Regole</h3>
+          </div>
+          <div style="display:grid; gap:14px;">
+            <div>
+              <label for="f_obiettivo">Obiettivo Principale <span class="req">*</span>
+                <span class="hint">Cosa deve fare il giocatore per vincere la partita o superare i livelli?</span>
+              </label>
+              <textarea id="f_obiettivo" required placeholder="Es. Recuperare 5 nuclei energetici sparsi nei 3 livelli prima che si esaurisca l'ossigeno..." oninput="updateLivePreview()"></textarea>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="f_meccaniche">Meccaniche e Comandi
+                  <span class="hint">Come ci si muove? Che azioni speciali si possono compiere?</span>
+                </label>
+                <textarea id="f_meccaniche" placeholder="Es. Frecce/WASD per muoversi, Spazio per scatto subacqueo, Click per lanciare il rampino..." oninput="updateLivePreview()"></textarea>
+              </div>
+              <div>
+                <label for="f_punteggio">Punteggio, Vite e Game Over
+                  <span class="hint">Come funzionano vite, timer, monete, power-up e sconfitta?</span>
+                </label>
+                <textarea id="f_punteggio" placeholder="Es. 3 cuori di energia, raccolta di perle (+100 pt), Game Over a 0 cuori o 0 ossigeno..." oninput="updateLivePreview()"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sezione 5: Dettagli Extra -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">5</span> Dettagli Extra</h3>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="f_atmosfera">Atmosfera, Musica ed Effetti Sonori</label>
+              <textarea id="f_atmosfera" placeholder="Es. Musica synthwave rilassante che diventa incalzante vicino ai nemici, suoni di bolle..." oninput="updateLivePreview()"></textarea>
+            </div>
+            <div>
+              <label for="f_note">Note Aggiuntive o Ispirazioni</label>
+              <textarea id="f_note" placeholder="Es. Ispirato a Celeste e Subnautica; aggiungi schermata iniziale e classifica..." oninput="updateLivePreview()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sezione 6: Anteprima Live del Prompt -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">6</span> Anteprima Live del Prompt Finale</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('livePreview').textContent, 'Prompt copiato negli appunti!')">
+              📋 Copia anteprima
+            </button>
+          </div>
+          <div id="livePreview" class="prompt-preview-box">Compila i campi qui sopra per vedere il prompt assemblato in tempo reale...</div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:18px;">
+            <span id="studentDbHint" style="font-size:0.84rem; color:var(--muted);">
+              Pronto per l'invio al Pannello Docente.
+            </span>
+            <button type="submit" id="btnSubmitStudent" class="btn btn-primary btn-lg">
+              🚀 Invia Prompt al Docente
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- =====================================================
+         2. SCHEDA STAMPABILE A4 (OTT. GOOGLE LENS)
+         ===================================================== -->
+    <section id="view-print" class="view">
+      <div class="card no-print">
+        <div class="print-toolbar" style="margin-bottom:0;">
+          <div>
+            <h2 style="margin:0; font-size:1.2rem;">Scheda Cartacea A4 ottimizzata per Google Lens</h2>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:0.88rem;">
+              Stampa questo foglio in bianco e nero per far scrivere gli studenti su carta. Le etichette maiuscole permettono al Pannello Docente di importare tutto automaticamente tramite <strong>Google Lens</strong>.
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="window.print()">
+            🖨️ Stampa / Salva PDF (A4)
+          </button>
+        </div>
+      </div>
+
+      <div class="a4-sheet">
+        <div class="a4-header">
+          <div>
+            <h2>GAMEPROMPT HUB — SCHEDA PROGETTO VIDEOGIOCO</h2>
+            <p>Scrivi in stampatello chiaro restando dentro i riquadri. Non cancellare le parole in MAIUSCOLO seguite dai due punti.</p>
+          </div>
+          <div class="a4-ocr-tip">
+            MODULO OCR<br />GOOGLE LENS
+          </div>
+        </div>
+
+        <div class="a4-row">
+          <div class="a4-field">
+            <span class="a4-label">NOME:</span>
+            <div class="a4-line"></div>
+          </div>
+          <div class="a4-field">
+            <span class="a4-label">CLASSE:</span>
+            <div class="a4-line"></div>
+          </div>
+        </div>
+
+        <div class="a4-field">
+          <span class="a4-label">TITOLO:</span>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-row">
+          <div class="a4-field">
+            <span class="a4-label">GENERE:</span>
+            <div class="a4-options">Es: Platform, Azione, RPG, Puzzle, Arcade, Strategia, Simulazione, Survival, Corse, Quiz</div>
+            <div class="a4-line"></div>
+          </div>
+          <div class="a4-field">
+            <span class="a4-label">STILE GRAFICO:</span>
+            <div class="a4-options">Es: Pixel Art, 2D Cartoon, 3D Low Poly, 3D Realistico, Disegnato a mano, Cyberpunk/Neon, Minimalista</div>
+            <div class="a4-line"></div>
+          </div>
+        </div>
+
+        <div class="a4-row">
+          <div class="a4-field">
+            <span class="a4-label">PROSPETTIVA:</span>
+            <div class="a4-options">Es: 2D Laterale, Dall'alto (Top-Down), Isometrica, Prima Persona, Terza Persona</div>
+            <div class="a4-line"></div>
+          </div>
+          <div class="a4-field">
+            <span class="a4-label">DIFFICOLTA:</span>
+            <div class="a4-options">Es: Facile, Media, Difficile, Progressiva</div>
+            <div class="a4-line"></div>
+          </div>
+        </div>
+
+        <div class="a4-field a4-lines-2">
+          <span class="a4-label">AMBIENTAZIONE:</span>
+          <div class="a4-options">Dove e quando si svolge il gioco? Descrivi luoghi e colori.</div>
+          <div class="a4-line"></div>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-field a4-lines-2">
+          <span class="a4-label">PROTAGONISTA:</span>
+          <div class="a4-options">Chi controlla il giocatore? Aspetto, strumenti o poteri speciali.</div>
+          <div class="a4-line"></div>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-field a4-lines-2">
+          <span class="a4-label">NEMICI:</span>
+          <div class="a4-options">Quali nemici, boss, trappole o ostacoli deve affrontare?</div>
+          <div class="a4-line"></div>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-field a4-lines-2">
+          <span class="a4-label">OBIETTIVO:</span>
+          <div class="a4-options">Cosa bisogna fare per vincere o completare i livelli?</div>
+          <div class="a4-line"></div>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-field a4-lines-2">
+          <span class="a4-label">MECCANICHE:</span>
+          <div class="a4-options">Comandi, movimenti, salti, attacchi, abilità o interazioni.</div>
+          <div class="a4-line"></div>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-field a4-lines-2">
+          <span class="a4-label">PUNTEGGIO:</span>
+          <div class="a4-options">Vite, timer, monete, power-up e regole di Game Over.</div>
+          <div class="a4-line"></div>
+          <div class="a4-line"></div>
+        </div>
+
+        <div class="a4-row">
+          <div class="a4-field a4-lines-2">
+            <span class="a4-label">ATMOSFERA:</span>
+            <div class="a4-options">Musica, suoni, umore del gioco.</div>
+            <div class="a4-line"></div>
+            <div class="a4-line"></div>
+          </div>
+          <div class="a4-field a4-lines-2">
+            <span class="a4-label">NOTE:</span>
+            <div class="a4-options">Ispirazioni, extra o schermate speciali.</div>
+            <div class="a4-line"></div>
+            <div class="a4-line"></div>
+          </div>
+        </div>
+
+        <div class="a4-footer">
+          GamePrompt Hub — Inquadra questa scheda con Google Lens, copia tutto il testo e incollalo in "Importa da Google Lens" nel Pannello Docente.
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. PANNELLO DOCENTE
+         ===================================================== -->
+    <section id="view-teacher" class="view">
+
+      <!-- Gate PIN -->
+      <div id="teacherGate" class="card pin-box">
+        <div style="font-size: 2.3rem; margin-bottom: 8px;">🔐</div>
+        <h2 style="margin:0 0 6px;">Accesso Pannello Docente</h2>
+        <p style="margin:0 0 18px; color:var(--muted); font-size:0.9rem;">
+          Inserisci il PIN docente per gestire i prompt della classe (predefinito: <code>1234</code>).
+        </p>
+        <form onsubmit="unlockTeacher(event)" style="display:flex; gap:10px;">
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN (es. 1234)" autocomplete="off" required />
+          <button type="submit" class="btn btn-primary">Entra</button>
+        </form>
+        <p id="pinError" style="color:#f87171; font-size:0.85rem; margin:10px 0 0; display:none;">
+          PIN errato. Riprova (predefinito: 1234).
+        </p>
+      </div>
+
+      <!-- Dashboard Docente -->
+      <div id="teacherDashboard" style="display:none;">
+
+        <!-- Banner Stato Connessione -->
+        <div id="dbStatusBanner" class="status-banner status-local">
+          <div>
+            <span class="dot"></span>
+            <strong id="dbStatusTitle">Verifica connessione...</strong>
+            <span id="dbStatusDesc" style="margin-left:6px; opacity:0.9;"></span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnAutoPoll" onclick="togglePolling()">
+              ⏱️ Auto-aggiorna: ON
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="loadPrompts(true)">
+              🔄 Aggiorna ora
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="openGuideModal()">
+              📘 Guida &amp; Codice Netlify Blobs
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra Azioni Principali -->
+        <div class="card" style="padding:16px 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0; font-size:1.25rem;">Pannello Docente</h2>
+              <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">
+                Visualizza, filtra, importa da carta ed esporta i prompt raccolti dagli studenti.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-amber" onclick="openLensModal()">
+                📷 Importa da Google Lens
+              </button>
+              <button class="btn btn-green" onclick="exportCSV()">
+                📊 Esporta CSV
+              </button>
+              <button class="btn btn-secondary" onclick="exportTXT()">
+                📄 Esporta TXT
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="lockTeacher()">
+                🔒 Esci
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistiche -->
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="stat-card">
+            <div class="stat-label">Totale Prompt Raccolti</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Generi Unici</div>
+            <div class="stat-value" id="statGenres">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Ultimo Invio</div>
+            <div class="stat-value" id="statLast" style="font-size:1.05rem; margin-top:10px;">—</div>
+          </div>
+        </div>
+
+        <!-- Filtri -->
+        <div class="card" style="padding:16px 20px;">
+          <div class="grid-4">
+            <div>
+              <label for="filterSearch">Cerca studente, classe, titolo...</label>
+              <input id="filterSearch" type="text" placeholder="Digita per filtrare..." oninput="renderTeacherPrompts()" />
+            </div>
+            <div>
+              <label for="filterGenre">Genere</label>
+              <select id="filterGenre" onchange="renderTeacherPrompts()">
+                <option value="">Tutti i generi</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterStyle">Stile Grafico</label>
+              <select id="filterStyle" onchange="renderTeacherPrompts()">
+                <option value="">Tutti gli stili</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterSource">Fonte</label>
+              <select id="filterSource" onchange="renderTeacherPrompts()">
+                <option value="">Tutte le fonti</option>
+                <option value="digitale">💻 Digitale</option>
+                <option value="lens">📷 Da Google Lens</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista Prompt -->
+        <div id="promptList" class="prompt-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       MODALE: IMPORTA DA GOOGLE LENS
+       ===================================================== -->
+  <div id="lensModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <h3 class="card-title">📷 Importa Scheda da Google Lens</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('lensModal')">✕</button>
+      </div>
+
+      <div style="background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.35); border-radius:10px; padding:12px 14px; font-size:0.86rem; margin-bottom:14px;">
+        <strong>Come fare in 3 passi:</strong><br />
+        1. Apri <strong>Google Lens</strong> sul telefono e inquadra la scheda cartacea A4 compilata dallo studente.<br />
+        2. Tocca <strong>Testo → Seleziona tutto → Copia</strong>.<br />
+        3. Incolla il testo qui sotto e clicca <strong>Analizza testo OCR</strong>: potrai correggere eventuali errori prima di salvare.
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+        <label for="lensRawText" style="margin:0;">Testo copiato da Google Lens</label>
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadSampleOCR()">
+          🧪 Carica esempio OCR
+        </button>
+      </div>
+      <textarea id="lensRawText" rows="6" placeholder="Incolla qui il testo riconosciuto da Google Lens..."></textarea>
+
+      <div style="margin:12px 0 18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="parseLensText()">
+          🔍 Analizza testo OCR
+        </button>
+        <button type="button" class="btn btn-outline" onclick="clearLensModal()">
+          Pulisci
+        </button>
+      </div>
+
+      <div id="lensParsedSection" style="display:none; border-top:1px solid var(--border); padding-top:16px;">
+        <h4 style="margin:0 0 12px; color:#6ee7b7;">✅ Campi estratti (verifica e modifica se necessario)</h4>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div><label>Nome</label><input id="l_nome" type="text" /></div>
+          <div><label>Classe</label><input id="l_classe" type="text" /></div>
+          <div><label>Titolo</label><input id="l_titolo" type="text" /></div>
+          <div><label>Genere</label><input id="l_genere" type="text" /></div>
+          <div><label>Stile Grafico</label><input id="l_stile" type="text" /></div>
+          <div><label>Prospettiva</label><input id="l_prospettiva" type="text" /></div>
+          <div><label>Difficoltà</label><input id="l_difficolta" type="text" /></div>
+          <div><label>Atmosfera</label><input id="l_atmosfera" type="text" /></div>
+        </div>
+        <div style="display:grid; gap:10px;">
+          <div><label>Ambientazione</label><textarea id="l_ambientazione" rows="2"></textarea></div>
+          <div><label>Protagonista</label><textarea id="l_protagonista" rows="2"></textarea></div>
+          <div><label>Nemici</label><textarea id="l_nemici" rows="2"></textarea></div>
+          <div><label>Obiettivo</label><textarea id="l_obiettivo" rows="2"></textarea></div>
+          <div><label>Meccaniche</label><textarea id="l_meccaniche" rows="2"></textarea></div>
+          <div><label>Punteggio</label><textarea id="l_punteggio" rows="2"></textarea></div>
+          <div><label>Note</label><textarea id="l_note" rows="2"></textarea></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('lensModal')">Annulla</button>
+          <button type="button" class="btn btn-green" onclick="saveLensPrompt()">
+            💾 Salva nel Database (Da Google Lens)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODALE: CONFERMA ELIMINAZIONE
+       ===================================================== -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <h3 style="margin:0 0 8px;">Eliminare questo prompt?</h3>
+      <p id="deleteModalDesc" style="color:var(--muted); font-size:0.9rem; margin:0 0 18px;">
+        L'operazione non può essere annullata.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-outline" onclick="closeModal('deleteModal')">Annulla</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODALE: GUIDA & CODICE NETLIFY BLOBS
+       ===================================================== -->
+  <div id="guideModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <h3 class="card-title">📘 Guida Deploy su Netlify con Netlify Blobs</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('guideModal')">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted); margin-top:0;">
+        Per attivare il database cloud <strong>Netlify Blobs</strong> (senza Firebase), carica su un repository GitHub i 4 file della cartella del progetto e collegalo a Netlify:
+      </p>
+      <ol style="font-size:0.88rem; color:#e2e8f0; padding-left:18px;">
+        <li><code>index.html</code> (questa applicazione)</li>
+        <li><code>package.json</code> (installa <code>@netlify/blobs</code>)</li>
+        <li><code>netlify.toml</code> (indica a Netlify dove trovare la funzione)</li>
+        <li><code>netlify/functions/prompts.mjs</code> (salva e legge i prompt da Netlify Blobs)</li>
+      </ol>
+      <p style="font-size:0.86rem; color:var(--muted);">
+        Una volta collegato il repository GitHub su <strong>Netlify → Add new site → Import an existing project</strong>, il pannello passerà automaticamente in stato <strong>Netlify Blobs (Online)</strong>.
+      </p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="closeModal('guideModal')">Ho capito</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =====================================================
+    // CONFIGURAZIONE & STATO
+    // =====================================================
+    const TEACHER_PIN = "1234";
+    const API_ENDPOINT = "/.netlify/functions/prompts";
+    const LOCAL_KEY = "gameprompt_hub_local_prompts_v1";
+
+    let dbMode = "checking"; // "online" | "local"
+    let allPrompts = [];
+    let teacherUnlocked = sessionStorage.getItem("gph_teacher_ok") === "1";
+    let pollingEnabled = true;
+    let pollingTimer = null;
+    let pendingDeleteId = null;
+    const cardViewModes = {}; // id -> "fields" | "prompt"
+
+    // =====================================================
+    // CLIENT DATABASE (Netlify Blobs + Fallback localStorage)
+    // =====================================================
+    const NetlifyDB = {
+      async list() {
+        try {
+          const res = await fetch(API_ENDPOINT, { method: "GET", cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!data || !Array.isArray(data.prompts)) throw new Error("Formato non valido");
+          dbMode = "online";
+          return data.prompts;
+        } catch {
+          dbMode = "local";
+          return this.readLocal();
+        }
+      },
+
+      async save(record) {
+        try {
+          const res = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(record),
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error(data?.error || "Errore salvataggio");
+          dbMode = "online";
+          return data.prompt;
+        } catch {
+          dbMode = "local";
+          const local = this.readLocal();
+          const saved = {
+            ...record,
+            id: record.id || ("prompt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+            createdAt: record.createdAt || new Date().toISOString(),
+          };
+          local.unshift(saved);
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(local));
+          return saved;
+        }
+      },
+
+      async remove(id) {
+        try {
+          const res = await fetch(`${API_ENDPOINT}?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          dbMode = "online";
+          return true;
+        } catch {
+          dbMode = "local";
+          const local = this.readLocal().filter((p) => p.id !== id);
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(local));
+          return true;
+        }
+      },
+
+      readLocal() {
+        try {
+          const raw = localStorage.getItem(LOCAL_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      },
+    };
+
+    // =====================================================
+    // GENERATORE PROMPT ASSEMBLATO
+    // =====================================================
+    function buildAssembledPrompt(d) {
+      const lines = [];
+      lines.push(`Crea un videogioco completo dal titolo "${d.titolo || "[Titolo da definire]"}".`);
+      lines.push("");
+      lines.push("=== IDENTITÀ DEL GIOCO ===");
+      if (d.genere) lines.push(`- Genere: ${d.genere}`);
+      if (d.stileGrafico) lines.push(`- Stile grafico: ${d.stileGrafico}`);
+      if (d.prospettiva) lines.push(`- Prospettiva/Visuale: ${d.prospettiva}`);
+      if (d.difficolta) lines.push(`- Difficoltà: ${d.difficolta}`);
+
+      lines.push("");
+      lines.push("=== MONDO E PERSONAGGI ===");
+      if (d.ambientazione) lines.push(`- Ambientazione: ${d.ambientazione}`);
+      if (d.protagonista) lines.push(`- Protagonista: ${d.protagonista}`);
+      if (d.nemici) lines.push(`- Nemici e ostacoli: ${d.nemici}`);
+
+      lines.push("");
+      lines.push("=== GAMEPLAY E REGOLE ===");
+      if (d.obiettivo) lines.push(`- Obiettivo principale: ${d.obiettivo}`);
+      if (d.meccaniche) lines.push(`- Meccaniche e comandi: ${d.meccaniche}`);
+      if (d.punteggio) lines.push(`- Punteggio, vite e Game Over: ${d.punteggio}`);
+
+      if (d.atmosfera || d.note) {
+        lines.push("");
+        lines.push("=== DETTAGLI EXTRA ===");
+        if (d.atmosfera) lines.push(`- Atmosfera e audio: ${d.atmosfera}`);
+        if (d.note) lines.push(`- Note e ispirazioni: ${d.note}`);
+      }
+
+      lines.push("");
+      lines.push("Includi una schermata iniziale con titolo e pulsante Gioca, istruzioni chiare per i comandi e una schermata di Vittoria/Game Over con opzione Rigioca.");
+      return lines.join("\n");
+    }
+
+    function readStudentForm() {
+      const data = {
+        nome: document.getElementById("f_nome").value.trim(),
+        classe: document.getElementById("f_classe").value.trim(),
+        titolo: document.getElementById("f_titolo").value.trim(),
+        genere: document.getElementById("f_genere").value.trim(),
+        stileGrafico: document.getElementById("f_stile").value.trim(),
+        prospettiva: document.getElementById("f_prospettiva").value.trim(),
+        difficolta: document.getElementById("f_difficolta").value.trim(),
+        ambientazione: document.getElementById("f_ambientazione").value.trim(),
+        protagonista: document.getElementById("f_protagonista").value.trim(),
+        nemici: document.getElementById("f_nemici").value.trim(),
+        obiettivo: document.getElementById("f_obiettivo").value.trim(),
+        meccaniche: document.getElementById("f_meccaniche").value.trim(),
+        punteggio: document.getElementById("f_punteggio").value.trim(),
+        atmosfera: document.getElementById("f_atmosfera").value.trim(),
+        note: document.getElementById("f_note").value.trim(),
+        fonte: "digitale",
+      };
+      data.promptFinale = buildAssembledPrompt(data);
+      return data;
+    }
+
+    function updateLivePreview() {
+      const d = readStudentForm();
+      const hasAny = Object.entries(d).some(([k, v]) => k !== "fonte" && k !== "promptFinale" && v);
+      document.getElementById("livePreview").textContent = hasAny
+        ? d.promptFinale
+        : "Compila i campi qui sopra per vedere il prompt assemblato in tempo reale...";
+    }
+
+    function fillSampleStudent() {
+      document.getElementById("f_nome").value = "Giulia Bianchi";
+      document.getElementById("f_classe").value = "3A";
+      document.getElementById("f_titolo").value = "Abissi al Neon";
+      document.getElementById("f_genere").value = "Platform";
+      document.getElementById("f_stile").value = "Pixel Art (Retro 8/16-bit)";
+      document.getElementById("f_prospettiva").value = "2D Laterale (Side-scroller)";
+      document.getElementById("f_difficolta").value = "Progressiva (cresce coi livelli)";
+      document.getElementById("f_ambientazione").value = "Una città sottomarina futuristica illuminata da coralli neon e rovine di antichi sottomarini.";
+      document.getElementById("f_protagonista").value = "Nemo-9, un piccolo robot palombaro con un rampino magnetico e propulsori ad acqua.";
+      document.getElementById("f_nemici").value = "Meduse elettriche che pattugliano i corridoi, correnti improvvise e un granchio meccanico boss finale.";
+      document.getElementById("f_obiettivo").value = "Recuperare 5 cristalli di energia nei 3 livelli per riaccendere il faro della città prima che finisca l'ossigeno.";
+      document.getElementById("f_meccaniche").value = "Frecce o WASD per muoversi, Spazio per il salto/scatto subacqueo, Click sinistro per lanciare il rampino.";
+      document.getElementById("f_punteggio").value = "3 cuori di vita, barra dell'ossigeno ricaricabile con le bolle d'aria, +100 punti per ogni perla luminosa.";
+      document.getElementById("f_atmosfera").value = "Musica synthwave rilassante e misteriosa, effetti sonori subacquei e scintille elettriche.";
+      document.getElementById("f_note").value = "Aggiungi una mini-mappa in alto a destra e un effetto scia luminosa quando si usa lo scatto.";
+      updateLivePreview();
+      showToast("Esempio compilato! Ora puoi inviarlo o modificarlo.");
+    }
+
+    function resetStudentForm() {
+      document.getElementById("studentForm").reset();
+      updateLivePreview();
+    }
+
+    async function submitStudentPrompt(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitStudent");
+      btn.disabled = true;
+      btn.textContent = "⏳ Invio in corso...";
+
+      const payload = readStudentForm();
+      try {
+        await NetlifyDB.save(payload);
+        updateDbBanner();
+        showToast(
+          dbMode === "online"
+            ? "✅ Prompt inviato su Netlify Blobs!"
+            : "✅ Prompt salvato in locale (modalità anteprima)."
+        );
+        resetStudentForm();
+        if (teacherUnlocked) loadPrompts(false);
+      } catch (err) {
+        showToast("❌ Errore durante l'invio: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Invia Prompt al Docente";
+      }
+    }
+
+    // =====================================================
+    // NAVIGAZIONE & PANNELLO DOCENTE
+    // =====================================================
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+
+      document.getElementById("view-" + tab).classList.add("active");
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      if (tab === "teacher") {
+        if (teacherUnlocked) {
+          showTeacherDashboard();
+        } else {
+          document.getElementById("teacherGate").style.display = "block";
+          document.getElementById("teacherDashboard").style.display = "none";
+          setTimeout(() => document.getElementById("pinInput").focus(), 60);
+        }
+      }
+    }
+
+    function unlockTeacher(e) {
+      e.preventDefault();
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin === TEACHER_PIN) {
+        teacherUnlocked = true;
+        sessionStorage.setItem("gph_teacher_ok", "1");
+        document.getElementById("pinError").style.display = "none";
+        document.getElementById("pinInput").value = "";
+        showTeacherDashboard();
+      } else {
+        document.getElementById("pinError").style.display = "block";
+      }
+    }
+
+    function lockTeacher() {
+      teacherUnlocked = false;
+      sessionStorage.removeItem("gph_teacher_ok");
+      stopPolling();
+      document.getElementById("teacherGate").style.display = "block";
+      document.getElementById("teacherDashboard").style.display = "none";
+    }
+
+    function showTeacherDashboard() {
+      document.getElementById("teacherGate").style.display = "none";
+      document.getElementById("teacherDashboard").style.display = "block";
+      loadPrompts(false);
+      startPolling();
+    }
+
+    function updateDbBanner() {
+      const banner = document.getElementById("dbStatusBanner");
+      const title = document.getElementById("dbStatusTitle");
+      const desc = document.getElementById("dbStatusDesc");
+      const hint = document.getElementById("studentDbHint");
+
+      if (dbMode === "online") {
+        banner.className = "status-banner status-online";
+        title.textContent = "Netlify Blobs (Online)";
+        desc.textContent = "Sincronizzato con tutti i dispositivi tramite /.netlify/functions/prompts.";
+        if (hint) hint.textContent = "🟢 Connesso a Netlify Blobs: il prompt arriverà subito al docente.";
+      } else {
+        banner.className = "status-banner status-local";
+        title.textContent = "Modalità Locale (localStorage)";
+        desc.textContent = "Backend Netlify non rilevato (anteprima locale). Pubblica tramite GitHub su Netlify per la raccolta multi-dispositivo.";
+        if (hint) hint.textContent = "🟡 Anteprima locale: i prompt vengono salvati in questo browser.";
+      }
+    }
+
+    async function loadPrompts(manual = false) {
+      allPrompts = await NetlifyDB.list();
+      updateDbBanner();
+      populateFilterOptions();
+      renderTeacherStats();
+      renderTeacherPrompts();
+      if (manual) showToast("Elenco prompt aggiornato.");
+    }
+
+    function startPolling() {
+      stopPolling();
+      if (!pollingEnabled) return;
+      pollingTimer = setInterval(() => {
+        if (teacherUnlocked && document.getElementById("view-teacher").classList.contains("active")) {
+          loadPrompts(false);
+        }
+      }, 10000);
+    }
+
+    function stopPolling() {
+      if (pollingTimer) {
+        clearInterval(pollingTimer);
+        pollingTimer = null;
+      }
+    }
+
+    function togglePolling() {
+      pollingEnabled = !pollingEnabled;
+      document.getElementById("btnAutoPoll").textContent = pollingEnabled
+        ? "⏱️ Auto-aggiorna: ON"
+        : "⏸️ Auto-aggiorna: PAUSA";
+      if (pollingEnabled) startPolling();
+      else stopPolling();
+    }
+
+    function populateFilterOptions() {
+      const genreSel = document.getElementById("filterGenre");
+      const styleSel = document.getElementById("filterStyle");
+      const curGenre = genreSel.value;
+      const curStyle = styleSel.value;
+
+      const genres = [...new Set(allPrompts.map((p) => p.genere).filter(Boolean))].sort();
+      const styles = [...new Set(allPrompts.map((p) => p.stileGrafico).filter(Boolean))].sort();
+
+      genreSel.innerHTML = `<option value="">Tutti i generi</option>` +
+        genres.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+      styleSel.innerHTML = `<option value="">Tutti gli stili</option>` +
+        styles.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+      genreSel.value = curGenre;
+      styleSel.value = curStyle;
+    }
+
+    function renderTeacherStats() {
+      document.getElementById("statTotal").textContent = allPrompts.length;
+      const uniqueGenres = new Set(allPrompts.map((p) => p.genere).filter(Boolean));
+      document.getElementById("statGenres").textContent = uniqueGenres.size;
+
+      if (allPrompts.length > 0 && allPrompts[0].createdAt) {
+        document.getElementById("statLast").textContent = formatDate(allPrompts[0].createdAt);
+      } else {
+        document.getElementById("statLast").textContent = "Nessun invio";
+      }
+    }
+
+    function getFilteredPrompts() {
+      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
+      const g = document.getElementById("filterGenre").value;
+      const s = document.getElementById("filterStyle").value;
+      const src = document.getElementById("filterSource").value;
+
+      return allPrompts.filter((p) => {
+        if (g && p.genere !== g) return false;
+        if (s && p.stileGrafico !== s) return false;
+        if (src && (p.fonte || "digitale") !== src) return false;
+        if (q) {
+          const hay = [
+            p.nome, p.classe, p.titolo, p.genere, p.stileGrafico,
+            p.ambientazione, p.protagonista, p.obiettivo, p.promptFinale
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTeacherPrompts() {
+      const listEl = document.getElementById("promptList");
+      const filtered = getFilteredPrompts();
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="card" style="text-align:center; padding:40px 20px; color:var(--muted);">
+            <div style="font-size:2rem; margin-bottom:8px;">📭</div>
+            <strong>Nessun prompt trovato</strong>
+            <p style="margin:6px 0 0; font-size:0.88rem;">
+              Condividi il link dell'app con gli studenti oppure importa una scheda cartacea tramite Google Lens.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p) => {
+        const mode = cardViewModes[p.id] || "fields";
+        const isLens = p.fonte === "lens";
+        const fullPrompt = p.promptFinale || buildAssembledPrompt(p);
+
+        return `
+          <article class="prompt-card">
+            <div class="prompt-card-top">
+              <div>
+                <h3 style="margin:0; font-size:1.12rem;">${escapeHtml(p.titolo || "Senza titolo")}</h3>
+                <div class="prompt-meta">
+                  <span class="badge badge-indigo">👤 ${escapeHtml(p.nome || "Anonimo")}${p.classe ? " • " + escapeHtml(p.classe) : ""}</span>
+                  ${p.genere ? `<span class="badge badge-cyan">🎯 ${escapeHtml(p.genere)}</span>` : ""}
+                  ${p.stileGrafico ? `<span class="badge badge-green">🎨 ${escapeHtml(p.stileGrafico)}</span>` : ""}
+                  ${isLens
+                    ? `<span class="badge badge-amber">📷 Da Google Lens</span>`
+                    : `<span class="badge" style="background:rgba(148,163,184,0.16); color:#cbd5e1;">💻 Digitale</span>`
+                  }
+                </div>
+              </div>
+              <div style="font-size:0.78rem; color:var(--muted);">
+                ${formatDate(p.createdAt)}
+              </div>
+            </div>
+
+            ${mode === "fields" ? `
+              <div class="prompt-fields-grid">
+                ${renderField("Prospettiva", p.prospettiva)}
+                ${renderField("Difficoltà", p.difficolta)}
+                ${renderField("Ambientazione", p.ambientazione)}
+                ${renderField("Protagonista", p.protagonista)}
+                ${renderField("Nemici / Ostacoli", p.nemici)}
+                ${renderField("Obiettivo", p.obiettivo)}
+                ${renderField("Meccaniche e Comandi", p.meccaniche)}
+                ${renderField("Punteggio / Vite", p.punteggio)}
+                ${renderField("Atmosfera / Audio", p.atmosfera)}
+                ${renderField("Note Extra", p.note)}
+              </div>
+            ` : `
+              <div class="prompt-preview-box">${escapeHtml(fullPrompt)}</div>
+            `}
+
+            <div class="prompt-card-actions">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="toggleCardMode('${p.id}')">
+                  ${mode === "fields" ? "📝 Mostra Prompt Assemblato" : "🗂️ Mostra Scheda Campi"}
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="copyPromptById('${p.id}')">
+                  📋 Copia Prompt
+                </button>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="askDelete('${p.id}', '${escapeJs(p.titolo || p.nome || "questo prompt")}')">
+                🗑️ Elimina
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderField(label, value) {
+      if (!value) return "";
+      return `<div class="field-item"><strong>${label}</strong><span>${escapeHtml(value)}</span></div>`;
+    }
+
+    function toggleCardMode(id) {
+      cardViewModes[id] = (cardViewModes[id] || "fields") === "fields" ? "prompt" : "fields";
+      renderTeacherPrompts();
+    }
+
+    function copyPromptById(id) {
+      const p = allPrompts.find((x) => x.id === id);
+      if (!p) return;
+      copyText(p.promptFinale || buildAssembledPrompt(p), "Prompt copiato! Pronto da incollare.");
+    }
+
+    // =====================================================
+    // ELIMINAZIONE CON MODALE
+    // =====================================================
+    function askDelete(id, label) {
+      pendingDeleteId = id;
+      document.getElementById("deleteModalDesc").textContent =
+        `Vuoi eliminare definitivamente "${label}" dal database?`;
+      openModal("deleteModal");
+    }
+
+    async function confirmDelete() {
+      if (!pendingDeleteId) return;
+      const id = pendingDeleteId;
+      pendingDeleteId = null;
+      closeModal("deleteModal");
+      await NetlifyDB.remove(id);
+      await loadPrompts(false);
+      showToast("Prompt eliminato.");
+    }
+
+    // =====================================================
+    // IMPORTAZIONE GOOGLE LENS (OCR PARSER)
+    // =====================================================
+    function openLensModal() {
+      openModal("lensModal");
+    }
+
+    function clearLensModal() {
+      document.getElementById("lensRawText").value = "";
+      document.getElementById("lensParsedSection").style.display = "none";
+    }
+
+    function loadSampleOCR() {
+      document.getElementById("lensRawText").value = `GAMEPROMPT HUB - SCHEDA PROGETTO VIDEOGIOCO
+NOME: Luca Verdi
+CLASSE: 2C
+TITOLO: Fuga dal Castello dei Ragni
+GENERE: Azione / Avventura
+STILE GRAFICO: 2D Cartoon
+PROSPETTIVA: Dall'alto (Top-Down)
+DIFFICOLTA: Media
+AMBIENTAZIONE: Un castello medievale pieno di ragnatele luminose, torce tremolanti e passaggi segreti.
+PROTAGONISTA: Un giovane apprendista mago con una lanterna magica che scioglie le ragnatele.
+NEMICI: Ragni giganti, pipistrelli e pavimento che crolla.
+OBIETTIVO: Trovare le 3 chiavi d'oro per aprire il portone principale e fuggire dal castello.
+MECCANICHE: WASD per camminare, Spazio per il fascio di luce della lanterna, E per aprire i bauli.
+PUNTEGGIO: 4 vite, monete d'oro sparse nelle stanze, Game Over se si esauriscono le vite.
+ATMOSFERA: Misteriosa ma divertente, musica da avventura fantasy.
+NOTE: Inserire una mappa delle stanze già visitate.`;
+      parseLensText();
+    }
+
+    function parseLensText() {
+      const raw = document.getElementById("lensRawText").value.trim();
+      if (!raw) {
+        showToast("Incolla prima il testo copiato da Google Lens.");
+        return;
+      }
+
+      // Mappa etichette OCR -> id input
+      const labels = [
+        { key: "nome", patterns: ["NOME"] },
+        { key: "classe", patterns: ["CLASSE"] },
+        { key: "titolo", patterns: ["TITOLO"] },
+        { key: "genere", patterns: ["GENERE"] },
+        { key: "stile", patterns: ["STILE GRAFICO", "STILE"] },
+        { key: "prospettiva", patterns: ["PROSPETTIVA", "VISUALE"] },
+        { key: "difficolta", patterns: ["DIFFICOLTA", "DIFFICOLTÀ"] },
+        { key: "ambientazione", patterns: ["AMBIENTAZIONE"] },
+        { key: "protagonista", patterns: ["PROTAGONISTA"] },
+        { key: "nemici", patterns: ["NEMICI"] },
+        { key: "obiettivo", patterns: ["OBIETTIVO"] },
+        { key: "meccaniche", patterns: ["MECCANICHE"] },
+        { key: "punteggio", patterns: ["PUNTEGGIO"] },
+        { key: "atmosfera", patterns: ["ATMOSFERA"] },
+        { key: "note", patterns: ["NOTE"] },
+      ];
+
+      const allPatternStrings = labels.flatMap((l) => l.patterns);
+      const regex = new RegExp(
+        `(?:^|\\n)\\s*(${allPatternStrings.join("|")})\\s*[:;\\-]\\s*`,
+        "gi"
+      );
+
+      const matches = [];
+      let m;
+      while ((m = regex.exec(raw)) !== null) {
+        matches.push({
+          rawLabel: m[1].toUpperCase().replace("À", "A").trim(),
+          start: m.index,
+          contentStart: regex.lastIndex,
+        });
+      }
+
+      const extracted = {};
+      for (let i = 0; i < matches.length; i++) {
+        const cur = matches[i];
+        const nextStart = i + 1 < matches.length ? matches[i + 1].start : raw.length;
+        let val = raw.slice(cur.contentStart, nextStart).trim();
+
+        // Rimuove eventuali righe di suggerimento stampate sulla scheda A4 catturate da OCR
+        val = val
+          .split("\n")
+          .filter((line) => {
+            const t = line.trim();
+            if (!t) return false;
+            if (/^Es:/i.test(t)) return false;
+            if (/^GamePrompt Hub/i.test(t)) return false;
+            if (/^MODULO OCR/i.test(t)) return false;
+            if (/^Dove e quando si svolge/i.test(t)) return false;
+            if (/^Chi controlla il giocatore/i.test(t)) return false;
+            if (/^Quali nemici, boss/i.test(t)) return false;
+            if (/^Cosa bisogna fare per vincere/i.test(t)) return false;
+            if (/^Comandi, movimenti/i.test(t)) return false;
+            if (/^Vite, timer, monete/i.test(t)) return false;
+            if (/^Musica, suoni, umore/i.test(t)) return false;
+            if (/^Ispirazioni, extra/i.test(t)) return false;
+            return true;
+          })
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        const target = labels.find((l) =>
+          l.patterns.some((p) => p.replace("À", "A") === cur.rawLabel)
+        );
+        if (target && val) extracted[target.key] = val;
+      }
+
+      const fieldIds = [
+        "nome", "classe", "titolo", "genere", "stile", "prospettiva",
+        "difficolta", "ambientazione", "protagonista", "nemici",
+        "obiettivo", "meccaniche", "punteggio", "atmosfera", "note"
+      ];
+      fieldIds.forEach((k) => {
+        document.getElementById("l_" + k).value = extracted[k] || "";
+      });
+
+      // Se l'OCR non ha riconosciuto le etichette, metti tutto in Note per non perdere testo
+      if (Object.keys(extracted).length === 0) {
+        document.getElementById("l_note").value = raw;
+        showToast("Etichette non rilevate: testo inserito in Note per modifica manuale.");
+      } else {
+        showToast(`Estratti ${Object.keys(extracted).length} campi dal testo OCR!`);
+      }
+
+      document.getElementById("lensParsedSection").style.display = "block";
+    }
+
+    async function saveLensPrompt() {
+      const record = {
+        nome: document.getElementById("l_nome").value.trim(),
+        classe: document.getElementById("l_classe").value.trim(),
+        titolo: document.getElementById("l_titolo").value.trim(),
+        genere: document.getElementById("l_genere").value.trim(),
+        stileGrafico: document.getElementById("l_stile").value.trim(),
+        prospettiva: document.getElementById("l_prospettiva").value.trim(),
+        difficolta: document.getElementById("l_difficolta").value.trim(),
+        ambientazione: document.getElementById("l_ambientazione").value.trim(),
+        protagonista: document.getElementById("l_protagonista").value.trim(),
+        nemici: document.getElementById("l_nemici").value.trim(),
+        obiettivo: document.getElementById("l_obiettivo").value.trim(),
+        meccaniche: document.getElementById("l_meccaniche").value.trim(),
+        punteggio: document.getElementById("l_punteggio").value.trim(),
+        atmosfera: document.getElementById("l_atmosfera").value.trim(),
+        note: document.getElementById("l_note").value.trim(),
+        fonte: "lens",
+      };
+
+      if (!record.nome && !record.titolo) {
+        showToast("Inserisci almeno il Nome studente o il Titolo del gioco.");
+        return;
+      }
+
+      record.promptFinale = buildAssembledPrompt(record);
+      await NetlifyDB.save(record);
+      closeModal("lensModal");
+      clearLensModal();
+      await loadPrompts(false);
+      showToast("✅ Scheda Google Lens salvata nel database!");
+    }
+
+    // =====================================================
+    // ESPORTAZIONE CSV E TXT
+    // =====================================================
+    function exportCSV() {
+      const data = getFilteredPrompts();
+      if (data.length === 0) {
+        showToast("Nessun prompt da esportare.");
+        return;
+      }
+
+      const headers = [
+        "Data", "Fonte", "Nome", "Classe", "Titolo", "Genere", "Stile Grafico",
+        "Prospettiva", "Difficolta", "Ambientazione", "Protagonista", "Nemici",
+        "Obiettivo", "Meccaniche", "Punteggio", "Atmosfera", "Note", "Prompt Completo"
+      ];
+
+      const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+
+      const rows = data.map((p) => [
+        formatDate(p.createdAt),
+        p.fonte === "lens" ? "Da Google Lens" : "Digitale",
+        p.nome, p.classe, p.titolo, p.genere, p.stileGrafico,
+        p.prospettiva, p.difficolta, p.ambientazione, p.protagonista, p.nemici,
+        p.obiettivo, p.meccaniche, p.punteggio, p.atmosfera, p.note,
+        p.promptFinale || buildAssembledPrompt(p)
+      ].map(csvCell).join(";"));
+
+      const csvContent = "\uFEFF" + headers.map(csvCell).join(";") + "\n" + rows.join("\n");
+      downloadFile(csvContent, `gameprompt-hub_${todayStamp()}.csv`, "text/csv;charset=utf-8;");
+      showToast("File CSV esportato!");
+    }
+
+    function exportTXT() {
+      const data = getFilteredPrompts();
+      if (data.length === 0) {
+        showToast("Nessun prompt da esportare.");
+        return;
+      }
+
+      const blocks = data.map((p, idx) => {
+        const promptText = p.promptFinale || buildAssembledPrompt(p);
+        return [
+          `============================================================`,
+          `PROMPT #${idx + 1} — ${p.titolo || "Senza titolo"}`,
+          `Studente: ${p.nome || "Anonimo"} | Classe: ${p.classe || "-"} | Fonte: ${p.fonte === "lens" ? "Google Lens" : "Digitale"}`,
+          `Data: ${formatDate(p.createdAt)}`,
+          `------------------------------------------------------------`,
+          promptText,
+          ""
+        ].join("\n");
+      });
+
+      downloadFile(blocks.join("\n"), `gameprompt-hub_${todayStamp()}.txt`, "text/plain;charset=utf-8;");
+      showToast("File TXT esportato!");
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // =====================================================
+    // UTILITY
+    // =====================================================
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openGuideModal() { openModal("guideModal"); }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(msg || "Copiato!"),
+        () => showToast("Impossibile copiare automaticamente.")
+      );
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleString("it-IT", {
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      } catch { return iso; }
+    }
+
+    function todayStamp() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    // Chiusura modali cliccando sullo sfondo
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    // =====================================================
+    // AVVIO
+    // =====================================================
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "docente") {
+        switchTab("teacher");
+      }
+      // Controllo silenzioso stato database
+      await NetlifyDB.list();
+      updateDbBanner();
+    })();
+  </script>
+</body>
+</html>
