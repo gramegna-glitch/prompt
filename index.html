@@ -362,6 +362,25 @@
     .badge-cyan { background: var(--cyan-soft); color: #67e8f9; }
     .badge-green { background: var(--green-soft); color: #6ee7b7; }
     .badge-amber { background: var(--amber-soft); color: #fcd34d; }
+    .badge-purple { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .optional-pill {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      vertical-align: middle;
+    }
+    .disciplinary-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .disciplinary-box.open { display: block; animation: fadeIn 0.2s ease; }
 
     /* Stats */
     .stat-card {
@@ -590,11 +609,17 @@
 
     .a4-label {
       font-weight: 800;
-      font-size: 8.5pt;
+      font-size: 8.4pt;
       letter-spacing: 0.03em;
       color: #000;
       display: block;
       margin-bottom: 1px;
+    }
+    .a4-sublabel {
+      font-weight: 700;
+      font-size: 7.4pt;
+      color: #000;
+      display: block;
     }
 
     .a4-options {
@@ -606,11 +631,11 @@
 
     .a4-line {
       border-bottom: 1px dotted #444;
-      height: 22px;
+      height: 19px;
       margin-top: 1px;
     }
 
-    .a4-lines-2 .a4-line { height: 21px; }
+    .a4-lines-2 .a4-line { height: 18px; }
     .a4-lines-3 .a4-line { height: 14px; }
 
     .a4-footer {
@@ -669,8 +694,8 @@
       .a4-field { padding: 3.5px 6px 4.5px !important; margin-bottom: 5px !important; }
       .a4-label { font-size: 8.2pt !important; }
       .a4-options { font-size: 6.6pt !important; }
-      .a4-line { height: 22px !important; }
-      .a4-lines-2 .a4-line { height: 21px !important; }
+      .a4-line { height: 19px !important; }
+      .a4-lines-2 .a4-line { height: 18px !important; }
       .a4-footer { margin-top: 4px !important; font-size: 6.6pt !important; }
     }
   </style>
@@ -740,7 +765,7 @@
             </div>
             <div>
               <label for="f_classe">Classe / Sezione <span class="req">*</span></label>
-              <input id="f_classe" type="text" required placeholder="Es. 3B / 2A Informatica" oninput="updateLivePreview()" />
+              <input id="f_classe" type="text" required placeholder="Es. 2B / 3A" oninput="updateLivePreview()" />
             </div>
           </div>
         </div>
@@ -869,10 +894,86 @@
           </div>
         </div>
 
-        <!-- Sezione 5: Dettagli Extra -->
+        <!-- Sezione 5: Domande Disciplinari (Opzionale - Scuola Secondaria di I grado) -->
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title"><span class="step-badge">5</span> Dettagli Extra</h3>
+            <h3 class="card-title">
+              <span class="step-badge">5</span> Domande Disciplinari — Secondaria di I grado
+              <span class="optional-pill">Opzionale</span>
+            </h3>
+          </div>
+
+          <div>
+            <label for="f_domande_attive">Vuoi inserire domande disciplinari nel videogioco?
+              <span class="hint">Scegli dal menù a tendina se attivare questa sezione opzionale oppure lasciarla disattivata.</span>
+            </label>
+            <select id="f_domande_attive" onchange="toggleDisciplinaryFields(); updateLivePreview()">
+              <option value="no">No — Non includere domande disciplinari</option>
+              <option value="si">Sì — Includi domande disciplinari (Scuola Secondaria di I grado)</option>
+            </select>
+          </div>
+
+          <div id="disciplinaryFieldsBox" class="disciplinary-box">
+            <div class="grid-3" style="margin-bottom: 14px;">
+              <div>
+                <label for="f_materia">Materia (Secondaria di I grado)</label>
+                <select id="f_materia" onchange="updateLivePreview()">
+                  <option value="">Seleziona materia...</option>
+                  <option>Italiano (Grammatica / Antologia / Letteratura / Epica)</option>
+                  <option>Storia</option>
+                  <option>Geografia</option>
+                  <option>Matematica (Aritmetica / Algebra / Geometria)</option>
+                  <option>Scienze</option>
+                  <option>Inglese</option>
+                  <option>Seconda Lingua Comunitaria (Francese / Spagnolo / Tedesco)</option>
+                  <option>Tecnologia</option>
+                  <option>Arte e Immagine</option>
+                  <option>Musica</option>
+                  <option>Educazione Fisica / Scienze Motorie</option>
+                  <option>Educazione Civica</option>
+                  <option>Religione / Attività Alternativa</option>
+                  <option>Altro</option>
+                </select>
+              </div>
+              <div>
+                <label for="f_argomento">Argomento disciplinare</label>
+                <input id="f_argomento" type="text" placeholder="Es. Il Sistema Solare, Le frazioni, Il Medioevo..." oninput="updateLivePreview()" />
+              </div>
+              <div>
+                <label for="f_classe_disc">Classe (Secondaria di I grado)</label>
+                <input id="f_classe_disc" type="text" list="classiSecondariaPrimoList" placeholder="Es. 1ª Media, 2ª Media, 3ª Media" oninput="updateLivePreview()" />
+                <datalist id="classiSecondariaPrimoList">
+                  <option value="1ª Media (Primo anno)"></option>
+                  <option value="2ª Media (Secondo anno)"></option>
+                  <option value="3ª Media (Terzo anno)"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <label for="f_modalita_materiale">Chi fornisce il materiale e le domande disciplinari?
+                <span class="hint">Scegli se inserire tu le domande/testi, farli generare all'IA o usare una modalità mista.</span>
+              </label>
+              <select id="f_modalita_materiale" onchange="toggleDisciplinaryMaterialBox(); updateLivePreview()">
+                <option value="ia">Lo crea l'IA (genera automaticamente domande adeguate a materia, argomento e classe)</option>
+                <option value="utente">Lo inserisco io (fornisco io il materiale o le domande)</option>
+                <option value="misto">In modo misto (parte del materiale lo inserisco io e parte lo crea l'IA)</option>
+              </select>
+            </div>
+
+            <div id="disciplinaryMaterialBox" style="display:none;">
+              <label for="f_materiale_domande">Materiale, appunti o domande di partenza (opzionale)
+                <span class="hint">Puoi scrivere o incollare qui le tue domande/appunti; se lasci vuoto, il prompt avviserà l'IA che fornirai il materiale subito dopo.</span>
+              </label>
+              <textarea id="f_materiale_domande" placeholder="Es. Incolla qui un breve testo di studio, parole chiave o elenco di domande da inserire nel gioco..." oninput="updateLivePreview()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sezione 6: Dettagli Extra -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><span class="step-badge">6</span> Dettagli Extra</h3>
           </div>
           <div class="grid-2">
             <div>
@@ -886,10 +987,10 @@
           </div>
         </div>
 
-        <!-- Sezione 6: Anteprima Live del Prompt -->
+        <!-- Sezione 7: Anteprima Live del Prompt -->
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title"><span class="step-badge">6</span> Anteprima Live del Prompt Finale</h3>
+            <h3 class="card-title"><span class="step-badge">7</span> Anteprima Live del Prompt Finale</h3>
             <button type="button" class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('livePreview').textContent, 'Prompt copiato negli appunti!')">
               📋 Copia anteprima
             </button>
@@ -1033,6 +1134,17 @@
             <div class="a4-options">Ispirazioni, extra o schermate speciali.</div>
             <div class="a4-line"></div>
             <div class="a4-line"></div>
+          </div>
+        </div>
+
+        <div class="a4-field">
+          <span class="a4-label">DOMANDE DISCIPLINARI (OPZIONALE — lascia vuoto se non servono):</span>
+          <div class="a4-options">Solo per giochi didattici (Secondaria I grado). Per MATERIALE scrivi: IO, IA oppure MISTO.</div>
+          <div style="display:grid; grid-template-columns: 1.05fr 0.75fr 1.45fr 0.75fr; gap:6px; margin-top:2px;">
+            <div><span class="a4-sublabel">MATERIA:</span><div class="a4-line"></div></div>
+            <div><span class="a4-sublabel">CLASSE DISC:</span><div class="a4-line"></div></div>
+            <div><span class="a4-sublabel">ARGOMENTO:</span><div class="a4-line"></div></div>
+            <div><span class="a4-sublabel">MATERIALE:</span><div class="a4-line"></div></div>
           </div>
         </div>
 
@@ -1221,6 +1333,32 @@
           <div><label>Note</label><textarea id="l_note" rows="2"></textarea></div>
         </div>
 
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label>Domande Disciplinari (Opzionale)</label>
+              <select id="l_domande_attive">
+                <option value="no">No</option>
+                <option value="si">Sì (Secondaria I grado)</option>
+              </select>
+            </div>
+            <div>
+              <label>Origine Materiale / Domande</label>
+              <select id="l_modalita_materiale">
+                <option value="ia">Creato dall'IA</option>
+                <option value="utente">Inserito da me</option>
+                <option value="misto">Misto (Io + IA)</option>
+              </select>
+            </div>
+            <div><label>Materia</label><input id="l_materia" type="text" placeholder="Es. Storia, Matematica, Scienze..." /></div>
+            <div><label>Classe (Secondaria I grado)</label><input id="l_classe_disc" type="text" placeholder="Es. 2ª Media" /></div>
+          </div>
+          <div style="display:grid; gap:10px;">
+            <div><label>Argomento disciplinare</label><input id="l_argomento" type="text" placeholder="Es. Il Sistema Solare, Le frazioni..." /></div>
+            <div><label>Materiale / Domande inserite (opzionale)</label><textarea id="l_materiale_domande" rows="2"></textarea></div>
+          </div>
+        </div>
+
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('lensModal')">Annulla</button>
           <button type="button" class="btn btn-green" onclick="saveLensPrompt()">
@@ -1386,6 +1524,26 @@
       if (d.meccaniche) lines.push(`- Meccaniche e comandi: ${d.meccaniche}`);
       if (d.punteggio) lines.push(`- Punteggio, vite e Game Over: ${d.punteggio}`);
 
+      if (d.domandeAttive === "si") {
+        lines.push("");
+        lines.push("=== DOMANDE DISCIPLINARI (SCUOLA SECONDARIA DI I GRADO) ===");
+        if (d.materia) lines.push(`- Materia: ${d.materia}`);
+        if (d.classeDisciplinare) lines.push(`- Classe / Livello scolastico: ${d.classeDisciplinare}`);
+        if (d.argomento) lines.push(`- Argomento: ${d.argomento}`);
+
+        if (d.modalitaMateriale === "utente") {
+          lines.push("- Origine del materiale e delle domande: Inserito direttamente da me (usa esclusivamente il materiale o le domande che fornisco; se non allegate sotto, chiedimele prima di generare i quesiti).");
+        } else if (d.modalitaMateriale === "misto") {
+          lines.push("- Origine del materiale e delle domande: Modalità mista (integra il materiale e le domande che fornisco io con ulteriori quesiti coerenti creati da te sull'argomento, calibrati sul livello della classe indicata di scuola secondaria di I grado).");
+        } else {
+          lines.push("- Origine del materiale e delle domande: Creato dall'IA (genera tu automaticamente domande disciplinari chiare, varie e adeguate al livello della classe indicata di scuola secondaria di I grado, integrate nel gameplay per avanzare, sbloccare bonus o sconfiggere nemici).");
+        }
+
+        if ((d.modalitaMateriale === "utente" || d.modalitaMateriale === "misto") && d.materialeDomande) {
+          lines.push(`- Materiale / Domande fornite: ${d.materialeDomande}`);
+        }
+      }
+
       if (d.atmosfera || d.note) {
         lines.push("");
         lines.push("=== DETTAGLI EXTRA ===");
@@ -1398,7 +1556,29 @@
       return lines.join("\n");
     }
 
+    function formatMaterialMode(mode) {
+      if (mode === "utente") return "Inserito da me";
+      if (mode === "misto") return "Misto (Io + IA)";
+      if (mode === "ia") return "Creato dall'IA";
+      return mode || "";
+    }
+
+    function toggleDisciplinaryFields() {
+      const active = document.getElementById("f_domande_attive").value === "si";
+      const box = document.getElementById("disciplinaryFieldsBox");
+      box.classList.toggle("open", active);
+      toggleDisciplinaryMaterialBox();
+    }
+
+    function toggleDisciplinaryMaterialBox() {
+      const mode = document.getElementById("f_modalita_materiale").value;
+      const matBox = document.getElementById("disciplinaryMaterialBox");
+      matBox.style.display = (mode === "utente" || mode === "misto") ? "block" : "none";
+    }
+
     function readStudentForm() {
+      const domandeAttive = document.getElementById("f_domande_attive").value;
+      const isDisc = domandeAttive === "si";
       const data = {
         nome: document.getElementById("f_nome").value.trim(),
         classe: document.getElementById("f_classe").value.trim(),
@@ -1413,6 +1593,12 @@
         obiettivo: document.getElementById("f_obiettivo").value.trim(),
         meccaniche: document.getElementById("f_meccaniche").value.trim(),
         punteggio: document.getElementById("f_punteggio").value.trim(),
+        domandeAttive,
+        materia: isDisc ? document.getElementById("f_materia").value.trim() : "",
+        argomento: isDisc ? document.getElementById("f_argomento").value.trim() : "",
+        classeDisciplinare: isDisc ? document.getElementById("f_classe_disc").value.trim() : "",
+        modalitaMateriale: isDisc ? document.getElementById("f_modalita_materiale").value : "",
+        materialeDomande: isDisc ? document.getElementById("f_materiale_domande").value.trim() : "",
         atmosfera: document.getElementById("f_atmosfera").value.trim(),
         note: document.getElementById("f_note").value.trim(),
         fonte: "digitale",
@@ -1423,7 +1609,8 @@
 
     function updateLivePreview() {
       const d = readStudentForm();
-      const hasAny = Object.entries(d).some(([k, v]) => k !== "fonte" && k !== "promptFinale" && v);
+      const ignored = new Set(["fonte", "promptFinale", "domandeAttive"]);
+      const hasAny = d.domandeAttive === "si" || Object.entries(d).some(([k, v]) => !ignored.has(k) && v);
       document.getElementById("livePreview").textContent = hasAny
         ? d.promptFinale
         : "Compila i campi qui sopra per vedere il prompt assemblato in tempo reale...";
@@ -1431,7 +1618,7 @@
 
     function fillSampleStudent() {
       document.getElementById("f_nome").value = "Giulia Bianchi";
-      document.getElementById("f_classe").value = "3A";
+      document.getElementById("f_classe").value = "2A";
       document.getElementById("f_titolo").value = "Abissi al Neon";
       document.getElementById("f_genere").value = "Platform";
       document.getElementById("f_stile").value = "Pixel Art (Retro 8/16-bit)";
@@ -1443,14 +1630,23 @@
       document.getElementById("f_obiettivo").value = "Recuperare 5 cristalli di energia nei 3 livelli per riaccendere il faro della città prima che finisca l'ossigeno.";
       document.getElementById("f_meccaniche").value = "Frecce o WASD per muoversi, Spazio per il salto/scatto subacqueo, Click sinistro per lanciare il rampino.";
       document.getElementById("f_punteggio").value = "3 cuori di vita, barra dell'ossigeno ricaricabile con le bolle d'aria, +100 punti per ogni perla luminosa.";
+      document.getElementById("f_domande_attive").value = "si";
+      toggleDisciplinaryFields();
+      document.getElementById("f_materia").value = "Scienze";
+      document.getElementById("f_argomento").value = "Gli ecosistemi marini e la catena alimentare";
+      document.getElementById("f_classe_disc").value = "2ª Media (Secondo anno)";
+      document.getElementById("f_modalita_materiale").value = "misto";
+      toggleDisciplinaryMaterialBox();
+      document.getElementById("f_materiale_domande").value = "Includi almeno una domanda sui produttori, consumatori e decompositori nell'ambiente marino per aprire le porte stagne.";
       document.getElementById("f_atmosfera").value = "Musica synthwave rilassante e misteriosa, effetti sonori subacquei e scintille elettriche.";
       document.getElementById("f_note").value = "Aggiungi una mini-mappa in alto a destra e un effetto scia luminosa quando si usa lo scatto.";
       updateLivePreview();
-      showToast("Esempio compilato! Ora puoi inviarlo o modificarlo.");
+      showToast("Esempio compilato (Secondaria di I grado)! Ora puoi inviarlo o modificarlo.");
     }
 
     function resetStudentForm() {
       document.getElementById("studentForm").reset();
+      toggleDisciplinaryFields();
       updateLivePreview();
     }
 
@@ -1627,6 +1823,7 @@
         if (q) {
           const hay = [
             p.nome, p.classe, p.titolo, p.genere, p.stileGrafico,
+            p.materia, p.argomento, p.classeDisciplinare,
             p.ambientazione, p.protagonista, p.obiettivo, p.promptFinale
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1666,6 +1863,7 @@
                   <span class="badge badge-indigo">👤 ${escapeHtml(p.nome || "Anonimo")}${p.classe ? " • " + escapeHtml(p.classe) : ""}</span>
                   ${p.genere ? `<span class="badge badge-cyan">🎯 ${escapeHtml(p.genere)}</span>` : ""}
                   ${p.stileGrafico ? `<span class="badge badge-green">🎨 ${escapeHtml(p.stileGrafico)}</span>` : ""}
+                  ${p.domandeAttive === "si" ? `<span class="badge badge-purple">📚 ${escapeHtml(p.materia || "Disciplinare")}${p.classeDisciplinare ? " • " + escapeHtml(p.classeDisciplinare) : ""}</span>` : ""}
                   ${isLens
                     ? `<span class="badge badge-amber">📷 Da Google Lens</span>`
                     : `<span class="badge" style="background:rgba(148,163,184,0.16); color:#cbd5e1;">💻 Digitale</span>`
@@ -1687,6 +1885,11 @@
                 ${renderField("Obiettivo", p.obiettivo)}
                 ${renderField("Meccaniche e Comandi", p.meccaniche)}
                 ${renderField("Punteggio / Vite", p.punteggio)}
+                ${p.domandeAttive === "si" ? renderField("Materia (I grado)", p.materia) : ""}
+                ${p.domandeAttive === "si" ? renderField("Classe Disciplinare", p.classeDisciplinare) : ""}
+                ${p.domandeAttive === "si" ? renderField("Argomento", p.argomento) : ""}
+                ${p.domandeAttive === "si" ? renderField("Origine Materiale / Domande", formatMaterialMode(p.modalitaMateriale)) : ""}
+                ${p.domandeAttive === "si" ? renderField("Materiale / Domande inserite", p.materialeDomande) : ""}
                 ${renderField("Atmosfera / Audio", p.atmosfera)}
                 ${renderField("Note Extra", p.note)}
               </div>
@@ -1763,7 +1966,7 @@
     function loadSampleOCR() {
       document.getElementById("lensRawText").value = `GAMEPROMPT HUB - SCHEDA PROGETTO VIDEOGIOCO
 NOME: Luca Verdi
-CLASSE: 2C
+CLASSE: 1C
 TITOLO: Fuga dal Castello dei Ragni
 GENERE: Azione / Avventura
 STILE GRAFICO: 2D Cartoon
@@ -1776,7 +1979,11 @@ OBIETTIVO: Trovare le 3 chiavi d'oro per aprire il portone principale e fuggire 
 MECCANICHE: WASD per camminare, Spazio per il fascio di luce della lanterna, E per aprire i bauli.
 PUNTEGGIO: 4 vite, monete d'oro sparse nelle stanze, Game Over se si esauriscono le vite.
 ATMOSFERA: Misteriosa ma divertente, musica da avventura fantasy.
-NOTE: Inserire una mappa delle stanze già visitate.`;
+NOTE: Inserire una mappa delle stanze già visitate.
+MATERIA: Storia
+CLASSE DISC: 1ª Media
+ARGOMENTO: Il Medioevo e i castelli
+MATERIALE: MISTO`;
       parseLensText();
     }
 
@@ -1790,6 +1997,7 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
       // Mappa etichette OCR -> id input
       const labels = [
         { key: "nome", patterns: ["NOME"] },
+        { key: "classe_disc", patterns: ["CLASSE DISC", "CLASSE DISCIPLINARE"] },
         { key: "classe", patterns: ["CLASSE"] },
         { key: "titolo", patterns: ["TITOLO"] },
         { key: "genere", patterns: ["GENERE"] },
@@ -1804,6 +2012,9 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
         { key: "punteggio", patterns: ["PUNTEGGIO"] },
         { key: "atmosfera", patterns: ["ATMOSFERA"] },
         { key: "note", patterns: ["NOTE"] },
+        { key: "materia", patterns: ["MATERIA"] },
+        { key: "argomento", patterns: ["ARGOMENTO"] },
+        { key: "materiale", patterns: ["MATERIALE"] },
       ];
 
       const allPatternStrings = labels.flatMap((l) => l.patterns);
@@ -1845,6 +2056,8 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
             if (/^Vite, timer, monete/i.test(t)) return false;
             if (/^Musica, suoni, umore/i.test(t)) return false;
             if (/^Ispirazioni, extra/i.test(t)) return false;
+            if (/^Solo per giochi didattici/i.test(t)) return false;
+            if (/^DOMANDE DISCIPLINARI/i.test(t)) return false;
             return true;
           })
           .join(" ")
@@ -1860,11 +2073,24 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
       const fieldIds = [
         "nome", "classe", "titolo", "genere", "stile", "prospettiva",
         "difficolta", "ambientazione", "protagonista", "nemici",
-        "obiettivo", "meccaniche", "punteggio", "atmosfera", "note"
+        "obiettivo", "meccaniche", "punteggio", "atmosfera", "note",
+        "materia", "classe_disc", "argomento"
       ];
       fieldIds.forEach((k) => {
         document.getElementById("l_" + k).value = extracted[k] || "";
       });
+
+      const hasDisc = Boolean(extracted.materia || extracted.argomento || extracted.classe_disc);
+      document.getElementById("l_domande_attive").value = hasDisc ? "si" : "no";
+      const rawMat = (extracted.materiale || "").toLowerCase();
+      if (rawMat.includes("misto")) {
+        document.getElementById("l_modalita_materiale").value = "misto";
+      } else if (rawMat === "io" || rawMat.includes("inserisco") || rawMat.includes("utente")) {
+        document.getElementById("l_modalita_materiale").value = "utente";
+      } else {
+        document.getElementById("l_modalita_materiale").value = "ia";
+      }
+      document.getElementById("l_materiale_domande").value = "";
 
       // Se l'OCR non ha riconosciuto le etichette, metti tutto in Note per non perdere testo
       if (Object.keys(extracted).length === 0) {
@@ -1892,6 +2118,12 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
         obiettivo: document.getElementById("l_obiettivo").value.trim(),
         meccaniche: document.getElementById("l_meccaniche").value.trim(),
         punteggio: document.getElementById("l_punteggio").value.trim(),
+        domandeAttive: document.getElementById("l_domande_attive").value,
+        materia: document.getElementById("l_domande_attive").value === "si" ? document.getElementById("l_materia").value.trim() : "",
+        classeDisciplinare: document.getElementById("l_domande_attive").value === "si" ? document.getElementById("l_classe_disc").value.trim() : "",
+        argomento: document.getElementById("l_domande_attive").value === "si" ? document.getElementById("l_argomento").value.trim() : "",
+        modalitaMateriale: document.getElementById("l_domande_attive").value === "si" ? document.getElementById("l_modalita_materiale").value : "",
+        materialeDomande: document.getElementById("l_domande_attive").value === "si" ? document.getElementById("l_materiale_domande").value.trim() : "",
         atmosfera: document.getElementById("l_atmosfera").value.trim(),
         note: document.getElementById("l_note").value.trim(),
         fonte: "lens",
@@ -1923,7 +2155,10 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
       const headers = [
         "Data", "Fonte", "Nome", "Classe", "Titolo", "Genere", "Stile Grafico",
         "Prospettiva", "Difficolta", "Ambientazione", "Protagonista", "Nemici",
-        "Obiettivo", "Meccaniche", "Punteggio", "Atmosfera", "Note", "Prompt Completo"
+        "Obiettivo", "Meccaniche", "Punteggio",
+        "Domande Disciplinari", "Materia", "Classe Disciplinare", "Argomento",
+        "Modalita Materiale", "Materiale Domande",
+        "Atmosfera", "Note", "Prompt Completo"
       ];
 
       const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
@@ -1933,7 +2168,12 @@ NOTE: Inserire una mappa delle stanze già visitate.`;
         p.fonte === "lens" ? "Da Google Lens" : "Digitale",
         p.nome, p.classe, p.titolo, p.genere, p.stileGrafico,
         p.prospettiva, p.difficolta, p.ambientazione, p.protagonista, p.nemici,
-        p.obiettivo, p.meccaniche, p.punteggio, p.atmosfera, p.note,
+        p.obiettivo, p.meccaniche, p.punteggio,
+        p.domandeAttive === "si" ? "Si" : "No",
+        p.materia, p.classeDisciplinare, p.argomento,
+        p.domandeAttive === "si" ? formatMaterialMode(p.modalitaMateriale) : "",
+        p.materialeDomande,
+        p.atmosfera, p.note,
         p.promptFinale || buildAssembledPrompt(p)
       ].map(csvCell).join(";"));
 
